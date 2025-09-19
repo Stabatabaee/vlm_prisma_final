@@ -1,0 +1,51 @@
+# Paper 2: base benchmarking config
+project: paper2-multi-llm-benchmark
+paths:
+  corpus_csv: data/corpus/corpus.csv        # list of papers
+  gold_csv:   data/gold/gold_annotations.csv
+  masks_csv:  data/masks/availability_masks.csv
+  pdf_dir:    data/pdfs
+  snippet_dir: data/snippets
+  chroma_dir: index/chroma
+  out_dir:    outputs
+
+retrieval:
+  embed_model: sentence-transformers/all-mpnet-base-v2
+  k: 28
+  mmr_lambda: 0.45
+  section_priority: ["methods","architecture","experiments","implementation","results","discussion","abstract","introduction"]
+  context_budget_tokens: 8000
+
+evaluation:
+  metrics: ["availability", "coverage", "yield"]
+  ci: "wilson"
+  ci_level: 0.95
+  stratify_by_gating: true
+
+models:
+  - name: llama3-8b
+    provider: hf
+    endpoint: meta-llama/Meta-Llama-3-8B-Instruct
+    max_tokens: 4096
+    temperature: 0.0
+  - name: gpt-4o
+    provider: openai
+    model: gpt-4o
+    max_tokens: 4096
+    temperature: 0.0
+  - name: claude-3-opus
+    provider: anthropic
+    model: claude-3-opus-20240229
+    max_tokens: 4096
+    temperature: 0.0
+  - name: mistral-large
+    provider: hf
+    endpoint: mistralai/Mistral-Large-Instruct
+    max_tokens: 4096
+    temperature: 0.0
+
+prompt:
+  schema_path: prompts/schema_v16.json
+  template_path: prompts/extract_v1.txt
+  require_not_reported: true
+  strict_json: true

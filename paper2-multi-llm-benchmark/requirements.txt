@@ -1,0 +1,13 @@
+langchain
+openai
+anthropic
+transformers
+torch
+chromadb
+datasets
+tiktoken
+pandas
+scikit-learn
+matplotlib
+seaborn
+pyyaml

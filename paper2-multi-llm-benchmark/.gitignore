@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Data & indexes
+index/
+outputs/
+data/pdfs/
+data/snippets/
+data/gold/
+data/masks/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
