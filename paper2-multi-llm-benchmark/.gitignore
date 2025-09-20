@@ -17,3 +17,4 @@ data/masks/
 
 # OS
 .DS_Store
+.env
